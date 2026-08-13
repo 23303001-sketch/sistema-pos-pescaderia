@@ -1,0 +1,33 @@
+¡# Entornos virtuales
+venv/
+venv_pos/
+
+# Archivos de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Base de datos local
+db.sqlite3
+
+# Archivos de entorno
+.env
+*.env
+
+# Carpetas de IDE
+.vscode/
+.idea/
+
+# Archivos de Git
+.git/
+.gitignore
+
+# Archivos de Docker
+Dockerfile
+.dockerignore
+
+# Logs y temporales
+*.log
+*.tmp
+*.pid

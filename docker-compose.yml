@@ -1,0 +1,35 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: utmart_backend:latest
+    container_name: utmart_backend
+    ports:
+      - "8080:8000"
+    volumes:
+      - .:/app
+    environment:
+      - DEBUG=1
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    depends_on:
+      - db
+
+  db:
+    image: mariadb:11
+    container_name: utmart_db
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: utmart_db
+      MYSQL_USER: utmart_user
+      MYSQL_PASSWORD: utmart_pass
+      MARIADB_AUTO_UPGRADE: "1"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    restart: unless-stopped
+
+volumes:
+  mariadb_data:

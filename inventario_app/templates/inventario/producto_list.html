@@ -1,0 +1,46 @@
+{% extends 'inventario/base.html' %}
+
+{% block titulo %}Lista de Productos{% endblock %}
+
+{% block content %}
+<h2>📦 Lista de Productos</h2>
+
+<div class="acciones">
+    <a href="{% url 'producto_create' %}" class="btn btn-success">+ Agregar Producto</a>
+    <a href="{% url 'inventario_list' %}" class="btn btn-primary">📊 Ver Inventario</a>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th>Precio/kg</th>
+            <th>Stock (kg)</th>
+            <th>Proveedor</th>
+            <th>Caducidad</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for producto in productos %}
+        <tr>
+            <td>{{ producto.id }}</td>
+            <td><strong>{{ producto.nombre }}</strong></td>
+            <td>{{ producto.categoria }}</td>
+            <td>${{ producto.precio_por_kg }}</td>
+            <td>{{ producto.stock_kg }}</td>
+            <td>{{ producto.proveedor }}</td>
+            <td>{{ producto.fecha_caducidad }}</td>
+            <td>
+                <a href="{% url 'producto_edit' producto.id %}" class="btn btn-warning" style="padding:5px 10px;">✏️</a>
+                <a href="{% url 'producto_delete' producto.id %}" class="btn btn-danger" style="padding:5px 10px;">🗑️</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="8" style="text-align:center; color:#999; padding:30px;">No hay productos registrados</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

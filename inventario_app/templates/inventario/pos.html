@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Punto de Venta - Mariscos El Muelle</title>
+    <style>
+        /* Estilos generales */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f8ff;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #1a5276;
+            border-bottom: 4px solid #1a5276;
+            padding-bottom: 10px;
+        }
+        .buscador {
+            margin: 20px 0;
+            display: flex;
+            gap: 10px;
+        }
+        .buscador input {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #1a5276;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .buscador button {
+            padding: 10px 20px;
+            background-color: #1a5276;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .buscador button:hover {
+            background-color: #154360;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th {
+            background-color: #1a5276;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        .btn-eliminar {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .btn-eliminar:hover {
+            background-color: #c0392b;
+        }
+        .total {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1a5276;
+            text-align: right;
+            margin: 20px 0;
+        }
+        .acciones {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+        .btn-finalizar {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        .btn-finalizar:hover {
+            background-color: #1e8449;
+        }
+        .btn-cancelar {
+            background-color: #95a5a6;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        .btn-cancelar:hover {
+            background-color: #7f8c8d;
+        }
+        .mensaje {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        .mensaje-exito {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .mensaje-error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        /* Estilos para sugerencias de productos */
+        .sugerencias {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            max-height: 150px;
+            overflow-y: auto;
+            background: white;
+            position: absolute;
+            width: 100%;
+            z-index: 1000;
+        }
+        .sugerencia-item {
+            padding: 10px;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+        }
+        .sugerencia-item:hover {
+            background-color: #d4e6f1;
+        }
+        .buscador-container {
+            position: relative;
+        }
+        .stock-alerta {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        .cantidad-input {
+            width: 60px;
+            padding: 5px;
+            text-align: center;
+        }
+        .producto-sin-stock {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐟 Punto de Venta - Mariscos El Muelle</h1>
+        
+        <div id="mensajes">
+            <!-- Aquí se mostrarán mensajes de éxito o error -->
+        </div>
+
+        <div class="buscador-container">
+            <div class="buscador">
+                <input type="text" id="buscarProducto" placeholder="Buscar producto por nombre..." onkeyup="buscarProductos()">
+                <button onclick="buscarProductos()">🔍 Buscar</button>
+            </div>
+            <div id="sugerencias" class="sugerencias" style="display:none;"></div>
+        </div>
+
+        <h2>🛒 Carrito de compras</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Cantidad (kg)</th>
+                    <th>Precio/kg</th>
+                    <th>Subtotal</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="carritoBody">
+                <tr>
+                    <td colspan="5" style="text-align:center; color:#999;">El carrito está vacío</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="total">
+            Total: $<span id="totalCarrito">0.00</span>
+        </div>
+
+        <div class="acciones">
+            <button class="btn-finalizar" onclick="finalizarVenta()">✅ Finalizar Venta</button>
+            <button class="btn-cancelar" onclick="cancelarVenta()">❌ Cancelar Venta</button>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let carrito = [];
+        let productos = [];
+        let total = 0;
+
+        // Función para buscar productos
+        function buscarProductos() {
+            const query = document.getElementById('buscarProducto').value;
+            const sugerenciasDiv = document.getElementById('sugerencias');
+            
+            if (query.length < 2) {
+                sugerenciasDiv.style.display = 'none';
+                return;
+            }
+
+            fetch(`/buscar-productos/?q=${query}`)
+                .then(response => response.json())
+                .then(data => {
+                    productos = data;
+                    if (data.length > 0) {
+                        sugerenciasDiv.innerHTML = '';
+                        data.forEach(producto => {
+                            const div = document.createElement('div');
+                            div.className = 'sugerencia-item';
+                            div.innerHTML = `
+                                <strong>${producto.nombre}</strong> - $${producto.precio}/kg 
+                                <span class="stock-alerta">(Stock: ${producto.stock}kg)</span>
+                            `;
+                            div.onclick = () => agregarProducto(producto);
+                            sugerenciasDiv.appendChild(div);
+                        });
+                        sugerenciasDiv.style.display = 'block';
+                    } else {
+                        sugerenciasDiv.innerHTML = '<div class="sugerencia-item">No se encontraron productos</div>';
+                        sugerenciasDiv.style.display = 'block';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                });
+        }
+
+        // Función para agregar producto al carrito
+        function agregarProducto(producto) {
+            // Verificar si el producto ya está en el carrito
+            const existente = carrito.find(item => item.id === producto.id);
+            
+            if (existente) {
+                // Si ya existe, aumentar cantidad
+                if (existente.cantidad + 1 <= producto.stock) {
+                    existente.cantidad += 1;
+                } else {
+                    mostrarMensaje('No hay suficiente stock disponible', 'error');
+                    return;
+                }
+            } else {
+                // Si no existe, agregar nuevo
+                if (producto.stock > 0) {
+                    carrito.push({
+                        id: producto.id,
+                        nombre: producto.nombre,
+                        precio: producto.precio,
+                        cantidad: 1,
+                        stock: producto.stock
+                    });
+                } else {
+                    mostrarMensaje('Este producto no tiene stock disponible', 'error');
+                    return;
+                }
+            }
+
+            // Ocultar sugerencias
+            document.getElementById('sugerencias').style.display = 'none';
+            document.getElementById('buscarProducto').value = '';
+
+            // Actualizar carrito
+            actualizarCarrito();
+            mostrarMensaje(`Producto agregado al carrito`, 'exito');
+        }
+
+        // Función para eliminar producto del carrito
+        function eliminarProducto(id) {
+            carrito = carrito.filter(item => item.id !== id);
+            actualizarCarrito();
+            mostrarMensaje('Producto eliminado del carrito', 'exito');
+        }
+
+        // Función para actualizar el carrito visualmente
+        function actualizarCarrito() {
+            const tbody = document.getElementById('carritoBody');
+            const totalSpan = document.getElementById('totalCarrito');
+            let total = 0;
+
+            if (carrito.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#999;">El carrito está vacío</td></tr>`;
+                totalSpan.textContent = '0.00';
+                return;
+            }
+
+            let html = '';
+            carrito.forEach(item => {
+                const subtotal = item.precio * item.cantidad;
+                total += subtotal;
+                html += `
+                    <tr>
+                        <td><strong>${item.nombre}</strong></td>
+                        <td>
+                            <button onclick="cambiarCantidad(${item.id}, -1)">-</button>
+                            <span id="cantidad-${item.id}">${item.cantidad}</span>
+                            <button onclick="cambiarCantidad(${item.id}, 1)">+</button>
+                        </td>
+                        <td>$${item.precio.toFixed(2)}</td>
+                        <td>$${subtotal.toFixed(2)}</td>
+                        <td><button class="btn-eliminar" onclick="eliminarProducto(${item.id})">🗑️</button></td>
+                    </tr>
+                `;
+            });
+
+            tbody.innerHTML = html;
+            totalSpan.textContent = total.toFixed(2);
+        }
+
+        // Función para cambiar cantidad
+        function cambiarCantidad(id, cambio) {
+            const item = carrito.find(item => item.id === id);
+            if (!item) return;
+
+            const nuevaCantidad = item.cantidad + cambio;
+            if (nuevaCantidad <= 0) {
+                eliminarProducto(id);
+                return;
+            }
+            if (nuevaCantidad > item.stock) {
+                mostrarMensaje('No hay suficiente stock disponible', 'error');
+                return;
+            }
+
+            item.cantidad = nuevaCantidad;
+            actualizarCarrito();
+        }
+
+        // Función para mostrar mensajes
+        function mostrarMensaje(mensaje, tipo) {
+            const mensajesDiv = document.getElementById('mensajes');
+            const color = tipo === 'exito' ? 'mensaje-exito' : 'mensaje-error';
+            mensajesDiv.innerHTML = `<div class="mensaje ${color}">${mensaje}</div>`;
+            setTimeout(() => {
+                mensajesDiv.innerHTML = '';
+            }, 3000);
+        }
+
+        // Función para finalizar venta
+        function finalizarVenta() {
+            if (carrito.length === 0) {
+                mostrarMensaje('El carrito está vacío', 'error');
+                return;
+            }
+
+            if (!confirm('¿Estás seguro de finalizar la venta?')) {
+                return;
+            }
+
+            const data = {
+                carrito: carrito
+            };
+
+            fetch('/procesar-venta/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken')
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    mostrarMensaje(data.error, 'error');
+                } else {
+                    mostrarMensaje('✅ Venta finalizada con éxito', 'exito');
+                    carrito = [];
+                    actualizarCarrito();
+                }
+            })
+            .catch(error => {
+                mostrarMensaje('Error al procesar la venta', 'error');
+                console.error('Error:', error);
+            });
+        }
+
+        // Función para cancelar venta
+        function cancelarVenta() {
+            if (carrito.length === 0) {
+                mostrarMensaje('El carrito ya está vacío', 'error');
+                return;
+            }
+
+            if (confirm('¿Estás seguro de cancelar la venta?')) {
+                carrito = [];
+                actualizarCarrito();
+                mostrarMensaje('Venta cancelada', 'exito');
+            }
+        }
+
+        // Función para obtener CSRF token
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        // Ocultar sugerencias al hacer clic fuera
+        document.addEventListener('click', function(event) {
+            const container = document.querySelector('.buscador-container');
+            if (container && !container.contains(event.target)) {
+                document.getElementById('sugerencias').style.display = 'none';
+            }
+        });
+
+        // Tecla ESC para cerrar sugerencias
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                document.getElementById('sugerencias').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

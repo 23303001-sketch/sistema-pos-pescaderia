@@ -1,0 +1,16 @@
+{% extends 'inventario/base.html' %}
+
+{% block titulo %}Detalle de Venta{% endblock %}
+
+{% block content %}
+<h2>🧾 Detalle de Venta #{{ venta.id }}</h2>
+
+<div style="background:#f8f9fa; padding:15px; border-radius:8px; margin:15px 0;">
+    <p><strong>Fecha:</strong> {{ venta.fecha|date:"d/m/Y H:i" }}</p>
+    <p><strong>Vendedor:</strong> {{ venta.usuario.username }}</p>
+    <p><strong>Cliente:</strong> {{ venta.cliente|default:"Sin cliente" }}</p>
+    <p><strong>Total:</strong> <strong>${{ venta.total }}</strong></p>
+</div>
+
+<a href="{% url 'venta_list' %}" class="btn btn-primary">🔙 Volver al historial</a>
+{% endblock %}
