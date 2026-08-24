@@ -114,13 +114,12 @@ Ruta	Descripción
 /pos/	Punto de Venta
 /ventas/	Historial de ventas
 /usuarios/	Lista de usuarios
-🛠️ 5. Comandos útiles
+5. Comandos útiles
 Comando	Descripción
 docker-compose logs backend	Ver logs del backend
 docker-compose logs db	Ver logs de la base de datos
 docker-compose down	Detener los contenedores
 docker-compose up -d --build	Reconstruir y levantar en segundo plano
-Autores
-Tu Nombre - Desarrollo de interfaz y lógica
+Autorre - Desarrollo de interfaz y lógica
 
-**¿Ya pegaste el contenido en tu README.md?** Avísame. 🐟🚀
+*
