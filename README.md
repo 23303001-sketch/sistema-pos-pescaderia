@@ -124,3 +124,18 @@ docker-compose down	Detener los contenedores
 docker-compose up -d --build	Reconstruir y levantar en segundo plano
 Autores
 # 23303001-sketch - Desarrollo de interfaz y lógica
+
+# Descarga del Contenedor
+
+# Opción 1: Desde GitHub (construir la imagen)
+
+git clone https://github.com/23303001-sketch/sistema-pos-pescaderia.git
+cd sistema-pos-pescaderia
+docker-compose up -d
+
+# Opción 2: Desde Docker Hub (descarga directa)
+# Descargar la imagen
+docker pull TU_USUARIO_DOCKER/utmart_backend:latest
+
+# Ejecutar el contenedor
+docker run -it -p 8080:8000 TU_USUARIO_DOCKER/utmart_backend:latest
