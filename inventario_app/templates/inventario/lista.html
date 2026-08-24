@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario - Mariscos El Muelle</title>
+    <style>
+        /* Estilos generales */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f0f8ff;
+        }
+
+        /* Título principal */
+        h1 {
+            color: #1a5276;
+            border-bottom: 4px solid #1a5276;
+            padding-bottom: 10px;
+            text-align: center;
+        }
+
+        /* Total de productos */
+        .total {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1a5276;
+            text-align: center;
+            background: #d4e6f1;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        /* Alerta de bajo stock */
+        .bajo-stock {
+            background-color: #fff3cd;
+            border-left: 6px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .bajo-stock strong {
+            font-size: 18px;
+            color: #856404;
+        }
+
+        .bajo-stock ul {
+            margin: 10px 0 0 0;
+            padding-left: 20px;
+        }
+
+        .bajo-stock li {
+            color: #856404;
+            font-weight: bold;
+        }
+
+        /* Tabla de productos */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        th {
+            background-color: #1a5276;
+            color: white;
+            padding: 14px;
+            text-align: left;
+            font-size: 16px;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tr:hover {
+            background-color: #eaf2f8;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Mensaje cuando no hay productos */
+        .mensaje-vacio {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 18px;
+            padding: 30px;
+        }
+
+        /* Nota: Este es un template de ejemplo para el sistema de punto de venta de una pescadería local */
+    </style>
+</head>
+<body>
+
+    <h1>🐟 Inventario - Mariscos El Muelle</h1>
+    
+    <p class="total">📦 Total de productos: <strong>{{ total_productos }}</strong></p>
+    
+    <div class="bajo-stock">
+        <strong>⚠️ Productos con bajo stock (menos de 15kg):</strong>
+        <ul>
+            {% for producto in bajo_stock %}
+                <li>{{ producto.nombre }} - {{ producto.stock_kg }}kg</li>
+            {% empty %}
+                <li>✅ Todos los productos tienen stock suficiente</li>
+            {% endfor %}
+        </ul>
+    </div>
+    
+    <h2>📋 Lista completa de productos</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Producto</th>
+                <th>Categoría</th>
+                <th>Precio/kg</th>
+                <th>Stock (kg)</th>
+                <th>Proveedor</th>
+                <th>Caducidad</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for producto in productos %}
+            <tr>
+                <td>{{ producto.id }}</td>
+                <td><strong>{{ producto.nombre }}</strong></td>
+                <td>{{ producto.categoria }}</td>
+                <td>${{ producto.precio_por_kg }}</td>
+                <td>{{ producto.stock_kg }}</td>
+                <td>{{ producto.proveedor }}</td>
+                <td>{{ producto.fecha_caducidad }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" class="mensaje-vacio">❌ No hay productos registrados en el inventario</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p style="text-align: center; margin-top: 30px; color: #7f8c8d; font-size: 14px;">
+        🐟 Sistema de Punto de Venta - Pescadería Local
+    </p>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+{% extends 'inventario/base.html' %}
+
+{% block titulo %}Inventario - Mariscos El Muelle{% endblock %}
+
+{% block content %}
+<h1>📊 Gestión de Inventario</h1>
+
+<div style="background:#fff3cd; border-left:6px solid #ffc107; padding:15px; margin:20px 0; border-radius:5px;">
+    <strong>⚠️ Productos con bajo stock (menos de 15kg):</strong>
+    <ul style="margin:10px 0 0 20px;">
+        {% for producto in bajo_stock %}
+            <li><strong>{{ producto.nombre }}</strong> - {{ producto.stock_kg }}kg</li>
+        {% empty %}
+            <li>✅ Todos los productos tienen stock suficiente</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Producto</th>
+            <th>Categoría</th>
+            <th>Precio/kg</th>
+            <th>Stock (kg)</th>
+            <th>Proveedor</th>
+            <th>Caducidad</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for producto in productos %}
+        <tr>
+            <td>{{ producto.id }}</td>
+            <td><strong>{{ producto.nombre }}</strong></td>
+            <td>{{ producto.categoria }}</td>
+            <td>${{ producto.precio_por_kg }}</td>
+            <td>{{ producto.stock_kg }}</td>
+            <td>{{ producto.proveedor }}</td>
+            <td>{{ producto.fecha_caducidad }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" style="text-align:center; color:#999; padding:30px;">No hay productos en el inventario</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<p style="text-align:right; margin-top:10px; color:#888;">
+    Total de productos: <strong>{{ total_productos }}</strong>
+</p>
+{% endblock %}

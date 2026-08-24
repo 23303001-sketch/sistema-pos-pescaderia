@@ -1,0 +1,56 @@
+{% extends 'inventario/base.html' %}
+
+{% block titulo %}{{ titulo }}{% endblock %}
+
+{% block content %}
+<h2>{{ titulo }}</h2>
+
+<form method="post">
+    {% csrf_token %}
+    
+    <div class="form-group">
+        <label>Nombre del producto:</label>
+        <input type="text" name="nombre" value="{{ producto.nombre }}" required>
+    </div>
+    
+    <div class="form-group">
+        <label>Categoría:</label>
+        <select name="categoria" required>
+            <option value="">Selecciona...</option>
+            <option value="Pescados" {% if producto.categoria == 'Pescados' %}selected{% endif %}>Pescados</option>
+            <option value="Mariscos" {% if producto.categoria == 'Mariscos' %}selected{% endif %}>Mariscos</option>
+            <option value="Congelados" {% if producto.categoria == 'Congelados' %}selected{% endif %}>Congelados</option>
+            <option value="Frescos" {% if producto.categoria == 'Frescos' %}selected{% endif %}>Frescos</option>
+            <option value="Otros" {% if producto.categoria == 'Otros' %}selected{% endif %}>Otros</option>
+        </select>
+    </div>
+    
+    <div class="form-group">
+        <label>Precio por kg ($):</label>
+        <input type="number" step="0.01" name="precio_por_kg" value="{{ producto.precio_por_kg }}" required>
+    </div>
+    
+    <div class="form-group">
+        <label>Stock (kg):</label>
+        <input type="number" step="0.1" name="stock_kg" value="{{ producto.stock_kg }}" required>
+    </div>
+    
+    <div class="form-group">
+        <label>Proveedor:</label>
+        <input type="text" name="proveedor" value="{{ producto.proveedor }}" required>
+    </div>
+    
+    <div class="form-group">
+        <label>Fecha de ingreso:</label>
+        <input type="date" name="fecha_ingreso" value="{{ producto.fecha_ingreso|date:'Y-m-d' }}" required>
+    </div>
+    
+    <div class="form-group">
+        <label>Fecha de caducidad:</label>
+        <input type="date" name="fecha_caducidad" value="{{ producto.fecha_caducidad|date:'Y-m-d' }}" required>
+    </div>
+    
+    <button type="submit" class="btn btn-success">💾 Guardar</button>
+    <a href="{% url 'producto_list' %}" class="btn btn-danger">❌ Cancelar</a>
+</form>
+{% endblock %}

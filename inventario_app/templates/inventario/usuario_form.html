@@ -1,0 +1,29 @@
+{% extends 'inventario/base.html' %}
+
+{% block titulo %}{{ titulo }}{% endblock %}
+
+{% block content %}
+<h2>{{ titulo }}</h2>
+
+<form method="post">
+    {% csrf_token %}
+    
+    <div class="form-group">
+        <label>Nombre de usuario:</label>
+        <input type="text" name="username" value="{{ usuario.username }}" required>
+    </div>
+    
+    <div class="form-group">
+        <label>Email:</label>
+        <input type="email" name="email" value="{{ usuario.email }}">
+    </div>
+    
+    <div class="form-group">
+        <label>Contraseña:</label>
+        <input type="password" name="password" placeholder="{% if usuario %}Dejar vacío para no cambiar{% else %}Ingresa una contraseña{% endif %}">
+    </div>
+    
+    <button type="submit" class="btn btn-success">💾 Guardar</button>
+    <a href="{% url 'usuario_list' %}" class="btn btn-danger">❌ Cancelar</a>
+</form>
+{% endblock %}

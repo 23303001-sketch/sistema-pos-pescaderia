@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Mariscos El Muelle{% endblock %}</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f8ff;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1, h2 { color: #1a5276; }
+        h1 { border-bottom: 4px solid #1a5276; padding-bottom: 10px; margin-bottom: 20px; }
+        
+        .navbar {
+            background: #1a5276;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        .navbar a:hover { background: #d4e6f1; color: #1a5276; }
+        .navbar .user-info { display: flex; align-items: center; gap: 15px; }
+        .btn-logout {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn-logout:hover { background: #c0392b; }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+        .btn-primary { background: #1a5276; color: white; }
+        .btn-primary:hover { background: #154360; }
+        .btn-success { background: #27ae60; color: white; }
+        .btn-success:hover { background: #1e8449; }
+        .btn-danger { background: #e74c3c; color: white; }
+        .btn-danger:hover { background: #c0392b; }
+        .btn-warning { background: #f1c40f; color: black; }
+        .btn-warning:hover { background: #d4ac0d; }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        th { background: #1a5276; color: white; padding: 12px; text-align: left; }
+        td { padding: 10px; border-bottom: 1px solid #ddd; }
+        tr:hover { background: #eaf2f8; }
+        
+        .form-group { margin: 15px 0; }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #1a5276;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: #1a5276;
+            outline: none;
+        }
+        
+        .mensaje {
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        .mensaje-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .mensaje-error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .mensaje-info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        
+        .acciones { margin: 15px 0; display: flex; gap: 10px; flex-wrap: wrap; }
+        
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; gap: 10px; }
+            .navbar .user-info { flex-wrap: wrap; justify-content: center; }
+            table { font-size: 14px; }
+            th, td { padding: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        {% if user.is_authenticated %}
+        <nav class="navbar">
+            <div>
+                <a href="{% url 'dashboard' %}">🏠 Inicio</a>
+                <a href="{% url 'producto_list' %}">📦 Productos</a>
+                <a href="{% url 'inventario_list' %}">📊 Inventario</a>
+                <a href="{% url 'pos_venta' %}">💰 Nueva Venta</a>
+                <a href="{% url 'venta_list' %}">📋 Ventas</a>
+                <a href="{% url 'usuario_list' %}">👥 Usuarios</a>
+            </div>
+            <div class="user-info">
+                <span>👤 {{ user.username }}</span>
+                <a href="{% url 'logout' %}" class="btn-logout">Cerrar Sesión</a>
+            </div>
+        </nav>
+        {% endif %}
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="mensaje mensaje-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
