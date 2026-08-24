@@ -123,8 +123,4 @@ docker-compose up -d --build	Reconstruir y levantar en segundo plano
 Autores
 Tu Nombre - Desarrollo de interfaz y lógica
 
-Licencia
-Proyecto académico - Sin fines comerciales
----
-
 **¿Ya pegaste el contenido en tu README.md?** Avísame. 🐟🚀
