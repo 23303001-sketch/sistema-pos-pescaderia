@@ -125,8 +125,6 @@ Tu Nombre - Desarrollo de interfaz y lógica
 
 Licencia
 Proyecto académico - Sin fines comerciales
-
 ---
 
 **¿Ya pegaste el contenido en tu README.md?** Avísame. 🐟🚀
-
